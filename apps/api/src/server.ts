@@ -4,6 +4,11 @@ import helmet from '@fastify/helmet';
 import { Pool } from 'pg';
 import jwt from 'jsonwebtoken';
 import bcrypt from 'bcryptjs';
+import { registerHrmsRoutes } from './routes/hrms';
+import { registerCustomerRoutes } from './routes/customers';
+import { registerOrderRoutes } from './routes/orders';
+import { registerInvoiceRoutes } from './routes/invoices';
+import { registerDashboardRoutes } from './routes/dashboard';
 
 interface TokenPayload { userId: string; email: string; role: string; }
 
@@ -128,6 +133,13 @@ export async function buildServer() {
     if (!res.rows.length) return reply.code(404).send({ success: false, error: 'Not found' });
     return { success: true, message: 'Deleted' };
   });
+
+  // ── New Modules ───────────────────────────────────────────────
+  registerHrmsRoutes(server, getPool);
+  registerCustomerRoutes(server, getPool);
+  registerOrderRoutes(server, getPool);
+  registerInvoiceRoutes(server, getPool);
+  registerDashboardRoutes(server, getPool);
 
   return server;
 }
