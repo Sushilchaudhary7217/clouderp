@@ -1,0 +1,14 @@
+{
+  "name": "@clouderp/database",
+  "version": "1.0.0",
+  "main": "src/index.ts",
+  "types": "src/index.ts",
+  "dependencies": {
+    "pg": "^8.22.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.0.0",
+    "@types/pg": "^8.20.0",
+    "@types/node": "^20.0.0"
+  }
+}
